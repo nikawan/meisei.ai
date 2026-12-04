@@ -28,7 +28,7 @@ function Avatar({ speaking, mood, enabled }) {
     const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(1, 2, 3); scene.add(key);
     const loader = new GLTFLoader(); loader.register(parser => new VRMLoaderPlugin(parser));
     let alive = true;
-    loader.load('/models/meisei.vrm', gltf => {
+loader.load(`${import.meta.env.BASE_URL}models/meisei.vrm`, gltf => {
       if (!alive) return;
       const vrm = gltf.userData.vrm; vrmRef.current = vrm;
       const loading = host.querySelector('.avatar-loading'); if (loading) loading.remove();
